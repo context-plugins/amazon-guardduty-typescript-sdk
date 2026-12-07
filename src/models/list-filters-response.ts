@@ -1,0 +1,23 @@
+import * as s from "../core/validation/index.js";
+import type { JsonValue, Schema } from "../core/validation/schema.js";
+
+export type ListFiltersResponse = {
+  /** A list of filter names. */
+  filterNames: string[];
+  /** The pagination parameter to be used on the next list operation to retrieve more items. */
+  nextToken?: string;
+  /** Properties the service sent or accepts beyond those declared. */
+  additionalProperties?: Record<string, JsonValue>;
+};
+
+export const listFiltersResponseSchema: Schema<ListFiltersResponse> = s.object<ListFiltersResponse>(
+  {
+    filterNames: s.array(s.string()),
+    nextToken: s.optional(s.string()),
+    _keysMap: {
+      filterNames: "FilterNames",
+      nextToken: "NextToken",
+    },
+  },
+  { additionalProperties: s.json() },
+);

@@ -1,0 +1,11 @@
+import * as s from "../core/validation/index.js";
+import type { EnumSchema } from "../core/validation/schema.js";
+
+/** The direction in which the network traffic is flowing. */
+export const Direction = {
+  Inbound: "INBOUND",
+  Outbound: "OUTBOUND",
+} as const;
+export type Direction = (typeof Direction)[keyof typeof Direction] | (string & {});
+
+export const directionSchema: EnumSchema<Direction> = s.enumOf<Direction>(Direction);
